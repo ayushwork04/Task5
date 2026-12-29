@@ -1,0 +1,212 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { X } from 'lucide-react'
+import MaskLine from '../../motion/MaskLine.jsx'
+import Ribbon from '../../motion/Ribbon.jsx'
+import MixCone from './MixCone.jsx'
+import { ScrollTrigger, gsap, useGSAP, prefersReducedMotion } from '../../../lib/gsap.js'
+import { setHeaderInk } from '../../../lib/headerInk.js'
+import { ribbonTo } from '../../../lib/ribbonState.js'
+
+const MAX_SCOOPS = 3
+
+export default function MixSection() {
+  const root = useRef(null)
+  const { key, state } = useLocation()
+  const [seenKey, setSeenKey] = useState(null)
+  const [scoops, setScoops] = useState(['golden-hour', 'thunderstorm'])
+  const [drizzle, setDrizzle] = useState('caramel')
+  const [topping, setTopping] = useState('honeycomb')
+
+  // "Build with this" links carry the forecast they came from; start the cone with it.
+  if (key !== seenKey) {
+    setSeenKey(key)
+    if (state?.forecast) setScoops([state.forecast])
+  }
+
+  const toggle = (id) => {
+    setScoops((list) => {
+      if (list.includes(id)) return list.filter((item) => item !== id)
+      return list.length < MAX_SCOOPS ? [...list, id] : [...list.slice(0, -1), id]
+    })
+  }
+
+  useGSAP(() => {
+    ScrollTrigger.create({ trigger: root.current, start: 'top 40', end: 'bottom 40', onToggle: ({ isActive }) => isActive && setHeaderInk('default') })
+    if (prefersReducedMotion()) return
+    const arriving = { trigger: '.mix-title', start: 'top 92%', end: 'top 55%', scrub: 0.4 }
+    gsap.from('.mix-title .mask-line', { yPercent: 112, ease: 'power2.out', stagger: 0.1, scrollTrigger: arriving })
+    gsap.from('.mix-intro .kicker, .mix-text', { opacity: 0, y: 12, ease: 'none', stagger: 0.25, scrollTrigger: arriving })
+    gsap.utils.toArray('.mix-group').forEach((group) => {
+      gsap.from(group, { opacity: 0, y: 26, ease: 'power1.out', scrollTrigger: { trigger: group, start: 'top 97%', end: 'top 76%', scrub: 0.4 } })
+    })
+  }, { scope: root })
+
+  // Redraw the drizzle whenever the stack or its colour changes.
+  const stackKey = `${scoops.join()}|${drizzle}`
+  useEffect(() => {
+    const ribbon = root.current.querySelector('.ribbon')
+    const shown = drizzle !== 'none' && !stackKey.startsWith('|')
+    const reset = ribbonTo(ribbon, { start: 0, end: 0, duration: 0 })
+    const draw = shown
+      ? ribbonTo(ribbon, { end: 1, duration: 1.1, delay: 0.35, ease: 'power2.out' })
+      : null
+    return () => {
+      reset.kill()
+      draw?.kill()
+    }
+  }, [stackKey, drizzle])
+
+  const top = scoops.at(-1)
+  const bottom = scoops[0]
+  const card = (id) => ({ type: 'button', className: 'mix-card', 'aria-pressed': scoops.includes(id), onClick: () => toggle(id) })
+  const chip = (id) => ({ type: 'button', className: `mix-chip theme-${id}`, hidden: !scoops.includes(id), style: { order: scoops.indexOf(id) }, onClick: () => toggle(id) })
+  const swatch = (id) => ({ type: 'button', className: `mix-swatch swatch-${id}`, 'aria-pressed': drizzle === id, onClick: () => setDrizzle(id) })
+  const pill = (id) => ({ type: 'button', className: 'mix-pill', 'aria-pressed': topping === id, onClick: () => setTopping(id) })
+
+  return (
+    <section ref={root} id="build" className="mix" data-page-id="home" data-section-id="home-mix">
+      <div className="mix-preview">
+        <div className="mix-preview-head">
+          <p data-editable="home-mix-preview-kicker" className="kicker">Live forecast</p>
+          {/* The mix is named after its top scoop (first word) and bottom scoop (last word). */}
+          <p className="mix-name display" aria-live="polite">
+            <span hidden={top !== 'heatwave'} data-editable="home-mix-live-first-heatwave">Blazing</span>
+            <span hidden={top !== 'golden-hour'} data-editable="home-mix-live-first-golden-hour">Golden</span>
+            <span hidden={top !== 'monsoon'} data-editable="home-mix-live-first-monsoon">Misty</span>
+            <span hidden={top !== 'sunbreak'} data-editable="home-mix-live-first-sunbreak">Bright</span>
+            <span hidden={top !== 'thunderstorm'} data-editable="home-mix-live-first-thunderstorm">Electric</span>
+            <span hidden={top !== 'whiteout'} data-editable="home-mix-live-first-whiteout">Quiet</span>{' '}
+            <span hidden={bottom !== 'heatwave'} data-editable="home-mix-live-last-heatwave">Wave</span>
+            <span hidden={bottom !== 'golden-hour'} data-editable="home-mix-live-last-golden-hour">Hour</span>
+            <span hidden={bottom !== 'monsoon'} data-editable="home-mix-live-last-monsoon">Rain</span>
+            <span hidden={bottom !== 'sunbreak'} data-editable="home-mix-live-last-sunbreak">Break</span>
+            <span hidden={bottom !== 'thunderstorm'} data-editable="home-mix-live-last-thunderstorm">Storm</span>
+            <span hidden={bottom !== 'whiteout'} data-editable="home-mix-live-last-whiteout">Snow</span>
+            <span hidden={scoops.length > 0} data-editable="home-mix-live-empty">Clear skies</span>
+          </p>
+        </div>
+        <Ribbon variant="coil" color={drizzle === 'none' ? '' : `--drizzle-${drizzle}`} className={`mix-stage mix-stage-${scoops.length}`}>
+          <MixCone scoops={scoops} topping={topping} />
+        </Ribbon>
+      </div>
+
+      <div className="mix-panel">
+        <div className="mix-intro">
+          <p data-editable="home-mix-kicker" className="kicker kicker-accent">Build a cone</p>
+          <h2 className="mix-title display">
+            <MaskLine><span data-editable="home-mix-title-1">Stack your</span></MaskLine>
+            <MaskLine><span data-editable="home-mix-title-2">weather.</span></MaskLine>
+          </h2>
+          <p data-editable="home-mix-text" className="mix-text">Up to three scoops, one drizzle, one topping. We’ll name the forecast.</p>
+        </div>
+
+        <div className="mix-group" role="group" aria-labelledby="mix-scoops-label">
+          <div className="mix-group-head kicker">
+            <h3 id="mix-scoops-label"><span data-editable="home-mix-scoops-label">Scoops</span></h3>
+            <p><span>{`${scoops.length} / ${MAX_SCOOPS}`}</span> <span data-editable="home-mix-scoops-hint">· Bottom → top</span></p>
+          </div>
+          <div className="mix-cards">
+            <button {...card('heatwave')}>
+              <img data-editable="home-mix-card-image-heatwave" src="/images/scoop-heatwave.webp" alt="" loading="lazy" width="432" height="379" />
+              <span data-editable="home-mix-card-heatwave">Heatwave</span>
+            </button>
+            <button {...card('golden-hour')}>
+              <img data-editable="home-mix-card-image-golden-hour" src="/images/scoop-golden-hour.webp" alt="" loading="lazy" width="448" height="376" />
+              <span data-editable="home-mix-card-golden-hour">Golden Hour</span>
+            </button>
+            <button {...card('monsoon')}>
+              <img data-editable="home-mix-card-image-monsoon" src="/images/scoop-monsoon.webp" alt="" loading="lazy" width="436" height="374" />
+              <span data-editable="home-mix-card-monsoon">Monsoon</span>
+            </button>
+            <button {...card('sunbreak')}>
+              <img data-editable="home-mix-card-image-sunbreak" src="/images/scoop-sunbreak.webp" alt="" loading="lazy" width="468" height="376" />
+              <span data-editable="home-mix-card-sunbreak">Sunbreak</span>
+            </button>
+            <button {...card('thunderstorm')}>
+              <img data-editable="home-mix-card-image-thunderstorm" src="/images/scoop-thunderstorm.webp" alt="" loading="lazy" width="434" height="368" />
+              <span data-editable="home-mix-card-thunderstorm">Thunderstorm</span>
+            </button>
+            <button {...card('whiteout')}>
+              <img data-editable="home-mix-card-image-whiteout" src="/images/scoop-whiteout.webp" alt="" loading="lazy" width="442" height="382" />
+              <span data-editable="home-mix-card-whiteout">Whiteout</span>
+            </button>
+          </div>
+          <div className="mix-chips">
+            <button {...chip('heatwave')} aria-label="Remove Heatwave"><i aria-hidden="true" /><span data-editable="home-mix-chip-heatwave">Heatwave</span><X aria-hidden="true" /></button>
+            <button {...chip('golden-hour')} aria-label="Remove Golden Hour"><i aria-hidden="true" /><span data-editable="home-mix-chip-golden-hour">Golden Hour</span><X aria-hidden="true" /></button>
+            <button {...chip('monsoon')} aria-label="Remove Monsoon"><i aria-hidden="true" /><span data-editable="home-mix-chip-monsoon">Monsoon</span><X aria-hidden="true" /></button>
+            <button {...chip('sunbreak')} aria-label="Remove Sunbreak"><i aria-hidden="true" /><span data-editable="home-mix-chip-sunbreak">Sunbreak</span><X aria-hidden="true" /></button>
+            <button {...chip('thunderstorm')} aria-label="Remove Thunderstorm"><i aria-hidden="true" /><span data-editable="home-mix-chip-thunderstorm">Thunderstorm</span><X aria-hidden="true" /></button>
+            <button {...chip('whiteout')} aria-label="Remove Whiteout"><i aria-hidden="true" /><span data-editable="home-mix-chip-whiteout">Whiteout</span><X aria-hidden="true" /></button>
+            <p hidden={scoops.length > 0} className="mix-empty"><span data-editable="home-mix-empty">Pick at least one scoop to start.</span></p>
+          </div>
+        </div>
+
+        <div className="mix-group" role="group" aria-labelledby="mix-drizzle-label">
+          <div className="mix-group-head kicker">
+            <h3 id="mix-drizzle-label"><span data-editable="home-mix-drizzle-label">Drizzle</span></h3>
+            <p aria-live="polite">
+              <span hidden={drizzle !== 'none'} data-editable="home-mix-drizzle-none">None</span>
+              <span hidden={drizzle !== 'cherry'} data-editable="home-mix-drizzle-cherry">Cherry syrup</span>
+              <span hidden={drizzle !== 'caramel'} data-editable="home-mix-drizzle-caramel">Caramel</span>
+              <span hidden={drizzle !== 'cream'} data-editable="home-mix-drizzle-cream">Vanilla cream</span>
+              <span hidden={drizzle !== 'passionfruit'} data-editable="home-mix-drizzle-passionfruit">Passionfruit</span>
+              <span hidden={drizzle !== 'ube'} data-editable="home-mix-drizzle-ube">Ube</span>
+            </p>
+          </div>
+          <div className="mix-swatches">
+            <button {...swatch('none')} aria-label="No drizzle" />
+            <button {...swatch('cherry')} aria-label="Cherry syrup drizzle" />
+            <button {...swatch('caramel')} aria-label="Caramel drizzle" />
+            <button {...swatch('cream')} aria-label="Vanilla cream drizzle" />
+            <button {...swatch('passionfruit')} aria-label="Passionfruit drizzle" />
+            <button {...swatch('ube')} aria-label="Ube drizzle" />
+          </div>
+        </div>
+
+        <div className="mix-group" role="group" aria-labelledby="mix-topping-label">
+          <div className="mix-group-head kicker">
+            <h3 id="mix-topping-label"><span data-editable="home-mix-topping-label">Topping</span></h3>
+          </div>
+          <div className="mix-pills">
+            <button {...pill('none')}><span data-editable="home-mix-topping-none">None</span></button>
+            <button {...pill('cherries')}><span data-editable="home-mix-topping-cherries">Cherries</span></button>
+            <button {...pill('honeycomb')}><span data-editable="home-mix-topping-honeycomb">Honeycomb</span></button>
+            <button {...pill('blackberries')}><span data-editable="home-mix-topping-blackberries">Blackberries</span></button>
+            <button {...pill('coconut')}><span data-editable="home-mix-topping-coconut">Coconut</span></button>
+          </div>
+        </div>
+
+        <div className="mix-group mix-order">
+          <div>
+            <p data-editable="home-mix-order-kicker" className="kicker">Your forecast</p>
+            {/* Same words as the "Live forecast" card; keep both lists in step. */}
+            <p className="mix-name mix-name-accent display">
+              <span hidden={top !== 'heatwave'} data-editable="home-mix-order-first-heatwave">Blazing</span>
+              <span hidden={top !== 'golden-hour'} data-editable="home-mix-order-first-golden-hour">Golden</span>
+              <span hidden={top !== 'monsoon'} data-editable="home-mix-order-first-monsoon">Misty</span>
+              <span hidden={top !== 'sunbreak'} data-editable="home-mix-order-first-sunbreak">Bright</span>
+              <span hidden={top !== 'thunderstorm'} data-editable="home-mix-order-first-thunderstorm">Electric</span>
+              <span hidden={top !== 'whiteout'} data-editable="home-mix-order-first-whiteout">Quiet</span>{' '}
+              <span hidden={bottom !== 'heatwave'} data-editable="home-mix-order-last-heatwave">Wave</span>
+              <span hidden={bottom !== 'golden-hour'} data-editable="home-mix-order-last-golden-hour">Hour</span>
+              <span hidden={bottom !== 'monsoon'} data-editable="home-mix-order-last-monsoon">Rain</span>
+              <span hidden={bottom !== 'sunbreak'} data-editable="home-mix-order-last-sunbreak">Break</span>
+              <span hidden={bottom !== 'thunderstorm'} data-editable="home-mix-order-last-thunderstorm">Storm</span>
+              <span hidden={bottom !== 'whiteout'} data-editable="home-mix-order-last-whiteout">Snow</span>
+              <span hidden={scoops.length > 0} data-editable="home-mix-order-empty">Clear skies</span>
+            </p>
+          </div>
+          <Link to="/contact" state={{ mix: { scoops, drizzle, topping } }} className="liquid-button" hidden={scoops.length === 0}>
+            <span data-editable="home-mix-order-label">Order ·</span>
+            {/* Sample prices for one, two and three scoops. */}
+            <span hidden={scoops.length !== 1} data-editable="home-mix-price-1">$4.70</span>
+            <span hidden={scoops.length !== 2} data-editable="home-mix-price-2">$6.20</span>
+            <span hidden={scoops.length !== 3} data-editable="home-mix-price-3">$7.70</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,192 @@
+/* ------------------------------------------------------------------ *
+ * Theme. Every reusable colour on the site is defined here.
+ * ------------------------------------------------------------------ */
+:root {
+  --color-background: #f3ebdf;
+  --color-surface: #fffaf2;
+  --color-surface-strong: #ffffff;
+  --color-text: #1a1446;
+  --color-muted: #625d7c;
+  --color-accent: #4640de;
+  --color-on-accent: #ffffff;
+  --color-action: #1a1446;
+  --color-on-action: #fff6ea;
+  --color-pop: #9d1b58;
+  --color-pop-hover: #7d1245;
+  --color-on-pop: #ffffff;
+  --color-border: rgb(26 20 70 / 16%);
+  --color-focus: #4640de;
+  --color-success: #1f6b45;
+  --color-error: #a11c2e;
+  --color-shade: rgb(26 20 70 / 10%);
+  --shadow-object: rgb(30 12 30 / 26%);
+  --shadow-card: 0 1rem 3rem rgb(26 20 70 / 9%);
+
+  --color-gallery: #f0d4e0;
+  --color-lineup: #f6e6ed;
+  --color-stage-top: #f7d6e2;
+  --color-stage-bottom: #e4aec5;
+  --color-footer: #e7c0d2;
+
+  /* Header ink, one per backdrop the fixed header passes over. */
+  --ink-default: var(--color-text);
+  --ink-accent: var(--color-accent);
+  --ink-heatwave: var(--heatwave-ink);
+  --ink-golden: var(--golden-ink);
+  --ink-monsoon: var(--monsoon-ink);
+  --ink-sunbreak: var(--sunbreak-ink);
+  --ink-thunder: var(--thunder-ink);
+  --ink-whiteout: var(--whiteout-ink);
+  --ink-caramel: var(--golden-ink);
+  --header-ink: var(--ink-heatwave);
+  --header-ink-start: var(--header-ink);
+  --header-ink-end: var(--header-ink);
+
+  /* Track palettes: backdrop top and bottom, ink, giant word, effect, rim. */
+  --heatwave-top: #f1b8cc;
+  --heatwave-bottom: #cd5f86;
+  --heatwave-ink: #3b0819;
+  --heatwave-word: #f9dfe9;
+  --heatwave-effect: #ffe9f1;
+  --golden-top: #87553a;
+  --golden-bottom: #2c130f;
+  --golden-ink: #fdebd3;
+  --golden-word: #a96f40;
+  --golden-effect: #ffd9a1;
+  --monsoon-top: #bad79a;
+  --monsoon-bottom: #86ad66;
+  --monsoon-ink: #1b3010;
+  --monsoon-word: #e0edd4;
+  --monsoon-effect: #f5fff0;
+  --sunbreak-top: #faea92;
+  --sunbreak-bottom: #e3a344;
+  --sunbreak-ink: #38210a;
+  --sunbreak-word: #fdefd0;
+  --sunbreak-effect: #fffbe3;
+  --thunder-top: #5236ab;
+  --thunder-bottom: #1d104f;
+  --thunder-ink: #f2ebff;
+  --thunder-word: #6f54c8;
+  --thunder-effect: #e4dbff;
+  --whiteout-top: #f3f5fb;
+  --whiteout-bottom: #d3dbe7;
+  --whiteout-ink: #1e2331;
+  --whiteout-word: #ffffff;
+  --whiteout-effect: #ffffff;
+
+  /* Extra backdrops used by the churnhouse steps. */
+  --cream-top: #eef2fa;
+  --cream-bottom: #dbe3ef;
+  --powder-top: #bbd89c;
+  --powder-bottom: #9cc079;
+  --powder-grain: #7faa3f;
+  --peel-top: #f8dc86;
+  --peel-bottom: #eec04a;
+  --scoops-top: #dcd6f7;
+  --scoops-bottom: #c4b7ee;
+  --waffle-top: #eed5a0;
+  --waffle-bottom: #ddba6e;
+  --encore-top: #f5e2eb;
+  --encore-bottom: #ecccdb;
+
+  /* Drizzles and footer drips. */
+  --drizzle-cherry: #7a0f2e;
+  --drizzle-caramel: #c98a3f;
+  --ribbon-chrome: #c3c6cf;
+  --drizzle-cream: #f8efe0;
+  --drizzle-passionfruit: #eda63a;
+  --drizzle-ube: #46187a;
+
+  /* Type, spacing, shape and motion. Independent of the palette. */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --gutter: clamp(1.25rem, 4.5vw, 5.5rem);
+  --radius-card: 2rem;
+  --radius-tile: 1rem;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --time-fast: 0.2s;
+  --time-base: 0.45s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+[hidden] {
+  display: none;
+}

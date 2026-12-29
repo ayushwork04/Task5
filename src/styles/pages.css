@@ -1,0 +1,127 @@
+/* Stockists, contact and not-found pages. */
+.page {
+  position: relative;
+  min-height: 78svh;
+  padding: clamp(7rem, 13vw, 13rem) var(--gutter) clamp(6rem, 12vw, 12rem);
+}
+
+.page-title {
+  margin-block: 1.2rem 1.5rem;
+  color: var(--color-accent);
+  font-size: clamp(3.2rem, 11.5vw, 13rem);
+}
+
+.page-text {
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+}
+
+.stockist-list {
+  display: grid;
+  margin-top: clamp(3rem, 6vw, 6rem);
+  border-top: 2px solid var(--color-text);
+}
+
+.stockist {
+  display: grid;
+  grid-template-columns: 6rem 1.2fr 1.4fr auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stockist img {
+  width: 5rem;
+  transition: transform var(--time-base) var(--ease-out);
+}
+
+.stockist:hover img {
+  transform: translateY(-6%) rotate(-7deg);
+}
+
+.stockist h2 {
+  font-size: clamp(1.7rem, 3.2vw, 3.4rem);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2.5rem, 7vw, 8rem);
+}
+
+.contact-details {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.contact-details a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.3rem;
+  align-self: start;
+  padding: clamp(1.4rem, 3vw, 3rem);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field-hint {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.field :is(input, textarea) {
+  width: 100%;
+  padding: 0.85rem 1.05rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-strong);
+}
+
+.field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.contact-form .liquid-button {
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stockist {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .stockist img {
+    width: 4rem;
+  }
+
+  .stockist > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+}
