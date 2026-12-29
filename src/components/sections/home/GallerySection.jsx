@@ -72,16 +72,16 @@ export default function GallerySection() {
   }, { scope: root })
 
   return (
-    <section ref={root} className="gallery" data-page-id="home" data-section-id="home-gallery">
-      <div className="gallery-stage">
+    <section ref={root} className="gallery relative bg-gallery" data-page-id="home" data-section-id="home-gallery">
+      <div className="gallery-stage sticky top-0 h-dvh overflow-hidden">
         <div className="gallery-title">
-          <p data-editable="home-gallery-kicker" className="kicker">The forecast gallery</p>
-          <h2 className="display">
+          <p data-editable="home-gallery-kicker" className="kicker mb-4 text-pop">The forecast gallery</p>
+          <h2 className="display text-[clamp(3rem,9.8vw,11rem)] text-accent">
             <MaskLine><span data-editable="home-gallery-title-1">Six fronts.</span></MaskLine>
             <MaskLine><span data-editable="home-gallery-title-2">One freezer.</span></MaskLine>
           </h2>
         </div>
-        <div className="gallery-track">
+        <div className="gallery-track flex h-full w-max items-stretch">
           <HeatwavePanel />
           <GoldenHourPanel />
           <MonsoonPanel />

@@ -65,12 +65,12 @@ export default function MixSection() {
   const pill = (id) => ({ type: 'button', className: 'mix-pill', 'aria-pressed': topping === id, onClick: () => setTopping(id) })
 
   return (
-    <section ref={root} id="build" className="mix" data-page-id="home" data-section-id="home-mix">
-      <div className="mix-preview">
-        <div className="mix-preview-head">
+    <section ref={root} id="build" className="mix relative grid grid-cols-[minmax(0,1fr)_minmax(24rem,1.08fr)] max-[860px]:grid-cols-[minmax(0,1fr)] gap-[clamp(2rem,5vw,6rem)] items-start px-[var(--gutter)] py-[clamp(5rem,10vw,10rem)] bg-surface-strong" data-page-id="home" data-section-id="home-mix">
+      <div className="mix-preview sticky max-[860px]:static top-[clamp(4.5rem,8vw,6.5rem)]">
+        <div className="mix-preview-head relative z-[2]">
           <p data-editable="home-mix-preview-kicker" className="kicker">Live forecast</p>
           {/* The mix is named after its top scoop (first word) and bottom scoop (last word). */}
-          <p className="mix-name display" aria-live="polite">
+          <p className="mix-name display mt-1.5 text-[clamp(1.7rem,2.8vw,3.1rem)]" aria-live="polite">
             <span hidden={top !== 'heatwave'} data-editable="home-mix-live-first-heatwave">Blazing</span>
             <span hidden={top !== 'golden-hour'} data-editable="home-mix-live-first-golden-hour">Golden</span>
             <span hidden={top !== 'monsoon'} data-editable="home-mix-live-first-monsoon">Misty</span>
@@ -91,22 +91,22 @@ export default function MixSection() {
         </Ribbon>
       </div>
 
-      <div className="mix-panel">
+      <div className="mix-panel grid gap-[clamp(1.8rem,3.5vw,3.5rem)]">
         <div className="mix-intro">
-          <p data-editable="home-mix-kicker" className="kicker kicker-accent">Build a cone</p>
-          <h2 className="mix-title display">
+          <p data-editable="home-mix-kicker" className="kicker kicker-accent text-accent">Build a cone</p>
+          <h2 className="mix-title display mt-[0.9rem] text-accent text-[clamp(3.2rem,8.5vw,8.5rem)]">
             <MaskLine><span data-editable="home-mix-title-1">Stack your</span></MaskLine>
             <MaskLine><span data-editable="home-mix-title-2">weather.</span></MaskLine>
           </h2>
-          <p data-editable="home-mix-text" className="mix-text">Up to three scoops, one drizzle, one topping. We’ll name the forecast.</p>
+          <p data-editable="home-mix-text" className="mix-text max-w-[30rem] mt-[1.2rem] text-muted text-[clamp(1rem,1.25vw,1.3rem)]">Up to three scoops, one drizzle, one topping. We’ll name the forecast.</p>
         </div>
 
-        <div className="mix-group" role="group" aria-labelledby="mix-scoops-label">
-          <div className="mix-group-head kicker">
+        <div className="mix-group grid gap-4" role="group" aria-labelledby="mix-scoops-label">
+          <div className="mix-group-head kicker flex items-baseline justify-between gap-4">
             <h3 id="mix-scoops-label"><span data-editable="home-mix-scoops-label">Scoops</span></h3>
             <p><span>{`${scoops.length} / ${MAX_SCOOPS}`}</span> <span data-editable="home-mix-scoops-hint">· Bottom → top</span></p>
           </div>
-          <div className="mix-cards">
+          <div className="mix-cards grid grid-cols-3 max-[860px]:grid-cols-2 gap-[0.65rem]">
             <button {...card('heatwave')}>
               <img data-editable="home-mix-card-image-heatwave" src="/images/scoop-heatwave.webp" alt="" loading="lazy" width="432" height="379" />
               <span data-editable="home-mix-card-heatwave">Heatwave</span>
@@ -132,7 +132,7 @@ export default function MixSection() {
               <span data-editable="home-mix-card-whiteout">Whiteout</span>
             </button>
           </div>
-          <div className="mix-chips">
+          <div className="mix-chips flex flex-wrap gap-2 items-center min-h-[2.6rem]">
             <button {...chip('heatwave')} aria-label="Remove Heatwave"><i aria-hidden="true" /><span data-editable="home-mix-chip-heatwave">Heatwave</span><X aria-hidden="true" /></button>
             <button {...chip('golden-hour')} aria-label="Remove Golden Hour"><i aria-hidden="true" /><span data-editable="home-mix-chip-golden-hour">Golden Hour</span><X aria-hidden="true" /></button>
             <button {...chip('monsoon')} aria-label="Remove Monsoon"><i aria-hidden="true" /><span data-editable="home-mix-chip-monsoon">Monsoon</span><X aria-hidden="true" /></button>
@@ -143,8 +143,8 @@ export default function MixSection() {
           </div>
         </div>
 
-        <div className="mix-group" role="group" aria-labelledby="mix-drizzle-label">
-          <div className="mix-group-head kicker">
+        <div className="mix-group grid gap-4" role="group" aria-labelledby="mix-drizzle-label">
+          <div className="mix-group-head kicker flex items-baseline justify-between gap-4">
             <h3 id="mix-drizzle-label"><span data-editable="home-mix-drizzle-label">Drizzle</span></h3>
             <p aria-live="polite">
               <span hidden={drizzle !== 'none'} data-editable="home-mix-drizzle-none">None</span>
@@ -155,7 +155,7 @@ export default function MixSection() {
               <span hidden={drizzle !== 'ube'} data-editable="home-mix-drizzle-ube">Ube</span>
             </p>
           </div>
-          <div className="mix-swatches">
+          <div className="mix-swatches flex flex-wrap gap-[0.85rem]">
             <button {...swatch('none')} aria-label="No drizzle" />
             <button {...swatch('cherry')} aria-label="Cherry syrup drizzle" />
             <button {...swatch('caramel')} aria-label="Caramel drizzle" />
@@ -165,11 +165,11 @@ export default function MixSection() {
           </div>
         </div>
 
-        <div className="mix-group" role="group" aria-labelledby="mix-topping-label">
-          <div className="mix-group-head kicker">
+        <div className="mix-group grid gap-4" role="group" aria-labelledby="mix-topping-label">
+          <div className="mix-group-head kicker flex items-baseline justify-between gap-4">
             <h3 id="mix-topping-label"><span data-editable="home-mix-topping-label">Topping</span></h3>
           </div>
-          <div className="mix-pills">
+          <div className="mix-pills flex flex-wrap gap-[0.6rem]">
             <button {...pill('none')}><span data-editable="home-mix-topping-none">None</span></button>
             <button {...pill('cherries')}><span data-editable="home-mix-topping-cherries">Cherries</span></button>
             <button {...pill('honeycomb')}><span data-editable="home-mix-topping-honeycomb">Honeycomb</span></button>
@@ -178,11 +178,11 @@ export default function MixSection() {
           </div>
         </div>
 
-        <div className="mix-group mix-order">
+        <div className="mix-group mix-order flex flex-wrap items-center justify-between gap-4 pt-[1.8rem] border-t border-[var(--color-border)]">
           <div>
             <p data-editable="home-mix-order-kicker" className="kicker">Your forecast</p>
             {/* Same words as the "Live forecast" card; keep both lists in step. */}
-            <p className="mix-name mix-name-accent display">
+            <p className="mix-name mix-name-accent display mt-1.5 text-[clamp(1.7rem,2.8vw,3.1rem)] text-accent">
               <span hidden={top !== 'heatwave'} data-editable="home-mix-order-first-heatwave">Blazing</span>
               <span hidden={top !== 'golden-hour'} data-editable="home-mix-order-first-golden-hour">Golden</span>
               <span hidden={top !== 'monsoon'} data-editable="home-mix-order-first-monsoon">Misty</span>

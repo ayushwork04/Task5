@@ -63,7 +63,7 @@ export default function Footer() {
   }
 
   return (
-    <footer ref={root} className="site-footer" data-section-id="shared-footer">
+    <footer ref={root} className="site-footer relative overflow-clip bg-footer" data-section-id="shared-footer">
       <div className="drips" aria-hidden="true">
         <svg className="drip-defs">
           <linearGradient id="drip-shade">
@@ -78,7 +78,7 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="footer-body">
+      <div className="footer-body relative px-[var(--gutter)] pt-[clamp(3rem,7vw,8rem)] pb-7">
         <img data-editable="shared-footer-scoop-1" className="footer-scoop" style={{ '--x': 1, '--y': -1, '--size': 9 }} src="/images/scoop-heatwave.webp" alt="" loading="lazy" width="432" height="379" />
         <img data-editable="shared-footer-scoop-2" className="footer-scoop" style={{ '--x': 34, '--y': 0, '--size': 6.4 }} src="/images/scoop-golden-hour.webp" alt="" loading="lazy" width="448" height="376" />
         <img data-editable="shared-footer-scoop-3" className="footer-scoop" style={{ '--x': 58, '--y': -3, '--size': 8 }} src="/images/scoop-monsoon.webp" alt="" loading="lazy" width="436" height="374" />
@@ -87,57 +87,57 @@ export default function Footer() {
         <img data-editable="shared-footer-scoop-6" className="footer-scoop" style={{ '--x': 67, '--y': 20, '--size': 6.6 }} src="/images/scoop-whiteout.webp" alt="" loading="lazy" width="442" height="382" />
         <img data-editable="shared-footer-cone" className="footer-cone" src="/images/cone-heatwave.webp" alt="Raspberry and dark chocolate cone" loading="lazy" width="501" height="1224" />
 
-        <p data-editable="shared-footer-kicker" className="kicker footer-kicker">Sit still, stay cold</p>
+        <p data-editable="shared-footer-kicker" className="kicker footer-kicker relative text-pop">Sit still, stay cold</p>
         {/* The brand name split over two lines; keep in step with shared-header-name. */}
         <p className="display">
-          <span className="footer-word">
+          <span className="footer-word block leading-[0.8]">
             <MaskLine><span data-editable="shared-footer-word-start">Cold</span></MaskLine>
           </span>
-          <span className="footer-word footer-word-end">
+          <span className="footer-word footer-word-end block leading-[0.8] text-right">
             <MaskLine><span data-editable="shared-footer-word-end">Front</span></MaskLine>
           </span>
         </p>
 
-        <div className="footer-grid">
+        <div className="footer-grid relative z-[3] grid grid-cols-[minmax(16rem,1.5fr)_auto_auto_minmax(12rem,1.4fr)] max-[860px]:grid-cols-[minmax(0,1fr)] gap-y-8 gap-x-[clamp(1.5rem,4vw,4.5rem)] items-start max-w-[78%] max-[860px]:max-w-none mt-[clamp(2rem,5.5vw,6rem)]">
           <form className="newsletter" noValidate onSubmit={subscribe}>
-            <label className="newsletter-label" htmlFor="newsletter-email">
+            <label className="block mb-[0.9rem] font-semibold text-[clamp(1rem,1.33vw,1.46rem)]" htmlFor="newsletter-email">
               <span data-editable="shared-footer-newsletter-label">Get tomorrow’s forecast first.</span>
             </label>
-            <div className="newsletter-row">
-              <input id="newsletter-email" name="email" type="email" placeholder="you@email.com" autoComplete="email" required aria-describedby="newsletter-note" aria-invalid={status === 'invalid'} />
-              <button type="submit"><span data-editable="shared-footer-newsletter-button">Subscribe</span></button>
+            <div className="flex p-[0.3rem] rounded-full bg-surface">
+              <input className="flex-1 min-w-0 py-[0.7rem] px-[1.1rem] border-0 rounded-full bg-transparent text-[max(1rem,1.25vw)] placeholder:text-muted placeholder:opacity-100" id="newsletter-email" name="email" type="email" placeholder="you@email.com" autoComplete="email" required aria-describedby="newsletter-note" aria-invalid={status === 'invalid'} />
+              <button className="py-[0.8rem] px-[1.6rem] border-0 rounded-full bg-pop text-on-pop text-[clamp(0.94rem,1.18vw,1.3rem)] font-semibold transition-colors duration-200 hover:bg-pop-hover" type="submit"><span data-editable="shared-footer-newsletter-button">Subscribe</span></button>
             </div>
             <div id="newsletter-note" role="status">
-              <p hidden={status !== 'invalid'} className="form-note form-note-error">
+              <p hidden={status !== 'invalid'} className="mt-3 text-[0.9rem] text-error font-[550]">
                 <span data-editable="shared-footer-newsletter-error">Please enter a full email address.</span>
               </p>
-              <p hidden={status !== 'offline'} className="form-note form-note-info">
+              <p hidden={status !== 'offline'} className="mt-3 text-[0.9rem] text-text">
                 <span data-editable="shared-footer-newsletter-offline">That address looks right, but sign-ups are not connected yet, so nothing was sent.</span>
               </p>
             </div>
           </form>
-          <ul className="footer-links">
-            <li><Link to="/#forecasts"><span data-editable="shared-footer-link-forecasts">Forecasts</span></Link></li>
-            <li><Link to="/#build"><span data-editable="shared-footer-link-build">Build a cone</span></Link></li>
-            <li><Link to="/stockists"><span data-editable="shared-footer-link-stockists">Stockists</span></Link></li>
+          <ul className="grid gap-[0.35rem] text-[clamp(1rem,1.28vw,1.4rem)]">
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#forecasts"><span data-editable="shared-footer-link-forecasts">Forecasts</span></Link></li>
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#build"><span data-editable="shared-footer-link-build">Build a cone</span></Link></li>
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/stockists"><span data-editable="shared-footer-link-stockists">Stockists</span></Link></li>
           </ul>
-          <ul className="footer-links">
-            <li><Link to="/#churnhouse"><span data-editable="shared-footer-link-churnhouse">Churnhouse</span></Link></li>
-            <li><Link to="/#collection"><span data-editable="shared-footer-link-collection">Collection</span></Link></li>
-            <li><Link to="/contact"><span data-editable="shared-footer-link-contact">Contact</span></Link></li>
+          <ul className="grid gap-[0.35rem] text-[clamp(1rem,1.28vw,1.4rem)]">
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#churnhouse"><span data-editable="shared-footer-link-churnhouse">Churnhouse</span></Link></li>
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#collection"><span data-editable="shared-footer-link-collection">Collection</span></Link></li>
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/contact"><span data-editable="shared-footer-link-contact">Contact</span></Link></li>
           </ul>
           {/* Social destinations: replace each href with the brand's own profile. */}
-          <ul className="social-links">
-            <li><a href="https://www.instagram.com/" aria-label="Instagram"><span data-editable="shared-footer-social-instagram">IG</span></a></li>
-            <li><a href="https://www.tiktok.com/" aria-label="TikTok"><span data-editable="shared-footer-social-tiktok">TT</span></a></li>
-            <li><a href="https://www.youtube.com/" aria-label="YouTube"><span data-editable="shared-footer-social-youtube">YT</span></a></li>
-            <li><a href="https://www.pinterest.com/" aria-label="Pinterest"><span data-editable="shared-footer-social-pinterest">PN</span></a></li>
+          <ul className="flex flex-wrap gap-[0.8rem]">
+            <li><a className="grid place-items-center w-[3.1rem] h-[3.1rem] border-[1.5px] border-current rounded-full font-mono text-xs transition-colors duration-200 hover:bg-action hover:text-on-action" href="https://www.instagram.com/" aria-label="Instagram"><span data-editable="shared-footer-social-instagram">IG</span></a></li>
+            <li><a className="grid place-items-center w-[3.1rem] h-[3.1rem] border-[1.5px] border-current rounded-full font-mono text-xs transition-colors duration-200 hover:bg-action hover:text-on-action" href="https://www.tiktok.com/" aria-label="TikTok"><span data-editable="shared-footer-social-tiktok">TT</span></a></li>
+            <li><a className="grid place-items-center w-[3.1rem] h-[3.1rem] border-[1.5px] border-current rounded-full font-mono text-xs transition-colors duration-200 hover:bg-action hover:text-on-action" href="https://www.youtube.com/" aria-label="YouTube"><span data-editable="shared-footer-social-youtube">YT</span></a></li>
+            <li><a className="grid place-items-center w-[3.1rem] h-[3.1rem] border-[1.5px] border-current rounded-full font-mono text-xs transition-colors duration-200 hover:bg-action hover:text-on-action" href="https://www.pinterest.com/" aria-label="Pinterest"><span data-editable="shared-footer-social-pinterest">PN</span></a></li>
           </ul>
         </div>
 
-        <div className="footer-legal kicker">
-          <div className="footer-owner">
-            <img data-editable="shared-footer-logo" className="footer-logo" src="/images/logo.svg" alt="" loading="lazy" width="64" height="64" />
+        <div className="kicker relative z-[3] flex flex-wrap gap-y-3 gap-x-8 items-center justify-between mt-[clamp(4rem,8vw,9rem)] pt-5 border-t border-[var(--color-border)]">
+          <div className="flex gap-3 items-center">
+            <img data-editable="shared-footer-logo" className="w-auto h-[1.6rem]" src="/images/logo.svg" alt="" loading="lazy" width="64" height="64" />
             <p data-editable="shared-footer-legal">© 2026 Coldfront Creamery. A concept site; brand and products are fictional.</p>
           </div>
           <p data-editable="shared-footer-hours">Today −12°C · Open 12:00 until late</p>

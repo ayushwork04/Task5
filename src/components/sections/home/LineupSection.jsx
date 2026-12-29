@@ -52,12 +52,12 @@ export default function LineupSection() {
   }, { scope: root })
 
   return (
-    <section ref={root} id="collection" className="lineup" data-page-id="home" data-section-id="home-lineup">
+    <section ref={root} id="collection" className="lineup relative bg-lineup" data-page-id="home" data-section-id="home-lineup">
       <div className="lineup-stage">
-        <div className="lineup-head">
-          <p data-editable="home-lineup-kicker" className="kicker kicker-accent">The collection</p>
-          <h2 className="display"><MaskLine><span data-editable="home-lineup-title">Six forecasts.</span></MaskLine></h2>
-          <p data-editable="home-lineup-text" className="lineup-text">All six, every day, from noon until the freezer’s empty.</p>
+        <div className="lineup-head relative z-[3] text-center max-w-[68rem] mx-auto px-[var(--gutter)]">
+          <p data-editable="home-lineup-kicker" className="kicker kicker-accent text-accent">The collection</p>
+          <h2 className="display mt-4 text-accent text-[clamp(3.2rem,9.5vw,11rem)]"><MaskLine><span data-editable="home-lineup-title">Six forecasts.</span></MaskLine></h2>
+          <p data-editable="home-lineup-text" className="lineup-text max-w-[34rem] mx-auto mt-[clamp(0.8rem,1.6vw,1.6rem)] text-[clamp(1rem,1.25vw,1.3rem)]">All six, every day, from noon until the freezer’s empty.</p>
         </div>
         <LineupFloaters />
         <Ribbon variant="wave" className="lineup-row">

@@ -5,9 +5,6 @@ import '@fontsource-variable/bricolage-grotesque/standard.css'
 import '@fontsource-variable/geist/wght.css'
 import '@fontsource-variable/geist-mono/wght.css'
 import './styles/index.css'
-import './styles/components.css'
-import './styles/home.css'
-import './styles/pages.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

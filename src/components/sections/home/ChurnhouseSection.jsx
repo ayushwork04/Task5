@@ -60,8 +60,8 @@ export default function ChurnhouseSection() {
   const current = (step) => (active === step + INTRO - 1 ? 'step' : undefined)
 
   return (
-    <section ref={root} id="churnhouse" className="churn" data-page-id="home" data-section-id="home-churnhouse">
-      <div className="churn-stage">
+    <section ref={root} id="churnhouse" className="churn relative bg-background" data-page-id="home" data-section-id="home-churnhouse">
+      <div className="churn-stage sticky top-0 h-dvh overflow-hidden">
         <div className="churn-intro">
           <h2 className="churn-opening display">
             <MaskLine><span data-editable="home-churnhouse-opening-1">Every scoop</span></MaskLine>
