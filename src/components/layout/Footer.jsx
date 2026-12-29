@@ -91,10 +91,10 @@ export default function Footer() {
         {/* The brand name split over two lines; keep in step with shared-header-name. */}
         <p className="display">
           <span className="footer-word">
-            <MaskLine><span data-editable="shared-footer-word-start">Soft</span></MaskLine>
+            <MaskLine><span data-editable="shared-footer-word-start">Cold</span></MaskLine>
           </span>
           <span className="footer-word footer-word-end">
-            <MaskLine><span data-editable="shared-footer-word-end">Spin</span></MaskLine>
+            <MaskLine><span data-editable="shared-footer-word-end">Front</span></MaskLine>
           </span>
         </p>
 
@@ -138,7 +138,7 @@ export default function Footer() {
         <div className="footer-legal kicker">
           <div className="footer-owner">
             <img data-editable="shared-footer-logo" className="footer-logo" src="/images/logo.svg" alt="" loading="lazy" width="64" height="64" />
-            <p data-editable="shared-footer-legal">© 2026 Softspin Creamery. A concept site; brand and products are fictional.</p>
+            <p data-editable="shared-footer-legal">© 2026 Coldfront Creamery. A concept site; brand and products are fictional.</p>
           </div>
           <p data-editable="shared-footer-hours">Today −12°C · Open 12:00 until late</p>
         </div>
