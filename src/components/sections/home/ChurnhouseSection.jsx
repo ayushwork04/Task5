@@ -6,7 +6,7 @@ import CaramelStep from './process/CaramelStep.jsx'
 import MatchaStep from './process/MatchaStep.jsx'
 import PassionfruitStep from './process/PassionfruitStep.jsx'
 import ScoopsStep from './process/ScoopsStep.jsx'
-import WaffleStep from './process/WaffleStep.jsx'
+import LabelStep from './process/LabelStep.jsx'
 import ReadyStep from './process/ReadyStep.jsx'
 import { gsap, useGSAP, prefersReducedMotion } from '../../../lib/gsap.js'
 import { isUnderHeader, setHeaderInk } from '../../../lib/headerInk.js'
@@ -24,13 +24,13 @@ export default function ChurnhouseSection() {
 
   useGSAP(() => {
     const stage = root.current.querySelector('.churn-stage')
-    const waffle = prepareChurnhouse(stage)
+    const label = prepareChurnhouse(stage)
     steps.current = createScrollSteps({
       root: root.current,
       last: INKS.length - 1,
       tail: 0.35,
       rest: (index) => restChurn(stage, index),
-      build: (index) => churnTimeline(stage, index, waffle),
+      build: (index) => churnTimeline(stage, index, label),
       place: (...state) => placeChurn(stage, ...state),
       onToggle: (index) => setHeaderInk(INKS[index]),
       onIndex: (index) => {
@@ -49,7 +49,7 @@ export default function ChurnhouseSection() {
     }
     return () => {
       steps.current.kill()
-      waffle.dispose()
+      label.dispose()
     }
   }, { scope: root })
 
@@ -64,15 +64,15 @@ export default function ChurnhouseSection() {
       <div className="churn-stage sticky top-0 h-dvh overflow-hidden">
         <div className="churn-intro">
           <h2 className="churn-opening display">
-            <MaskLine><span data-editable="home-churnhouse-opening-1">Every scoop</span></MaskLine>
-            <MaskLine><span data-editable="home-churnhouse-opening-2">is a forecast.</span></MaskLine>
+            <MaskLine><span data-editable="home-churnhouse-opening-1">Every bottle</span></MaskLine>
+            <MaskLine><span data-editable="home-churnhouse-opening-2">is a craft pour.</span></MaskLine>
           </h2>
           <div className="churn-welcome">
-            <img data-editable="home-churnhouse-welcome-image" className="churn-welcome-scoop" src="/images/scoop-sunbreak.webp" alt="A scoop of mandarin and mango sorbet" loading="lazy" width="468" height="376" />
-            <p data-editable="home-churnhouse-welcome-kicker" className="kicker churn-welcome-kicker">The churnhouse</p>
+            <img data-editable="home-churnhouse-welcome-image" className="churn-welcome-scoop" src="/images/cap-sunbreak.webp" alt="Ginger Pine bottle cap" loading="lazy" width="434" height="339" />
+            <p data-editable="home-churnhouse-welcome-kicker" className="kicker churn-welcome-kicker">The taproom</p>
             <p className="display churn-welcome-title">
               <MaskLine><span data-editable="home-churnhouse-welcome-1">Here’s how we</span></MaskLine>
-              <MaskLine><span data-editable="home-churnhouse-welcome-2">make the weather.</span></MaskLine>
+              <MaskLine><span data-editable="home-churnhouse-welcome-2">brew the fizz.</span></MaskLine>
             </p>
           </div>
         </div>
@@ -83,18 +83,18 @@ export default function ChurnhouseSection() {
         <MatchaStep />
         <PassionfruitStep />
         <ScoopsStep />
-        <WaffleStep />
+        <LabelStep />
         <ReadyStep />
         <span className="churn-ring" aria-hidden="true" />
 
-        <nav className={`churn-nav kicker ${active >= INTRO ? 'is-visible' : ''}`} aria-label="Churnhouse steps" inert={active < INTRO}>
+        <nav className={`churn-nav kicker ${active >= INTRO ? 'is-visible' : ''}`} aria-label="Taproom steps" inert={active < INTRO}>
           <button type="button" data-step="1" aria-current={current(1)} onClick={showStep}><span data-editable="home-churnhouse-nav-1">Cherries 01</span></button>
-          <button type="button" data-step="2" aria-current={current(2)} onClick={showStep}><span data-editable="home-churnhouse-nav-2">Cream 02</span></button>
+          <button type="button" data-step="2" aria-current={current(2)} onClick={showStep}><span data-editable="home-churnhouse-nav-2">Water 02</span></button>
           <button type="button" data-step="3" aria-current={current(3)} onClick={showStep}><span data-editable="home-churnhouse-nav-3">Caramel 03</span></button>
           <button type="button" data-step="4" aria-current={current(4)} onClick={showStep}><span data-editable="home-churnhouse-nav-4">Matcha 04</span></button>
           <button type="button" data-step="5" aria-current={current(5)} onClick={showStep}><span data-editable="home-churnhouse-nav-5">Passionfruit 05</span></button>
-          <button type="button" data-step="6" aria-current={current(6)} onClick={showStep}><span data-editable="home-churnhouse-nav-6">Scoops 06</span></button>
-          <button type="button" data-step="7" aria-current={current(7)} onClick={showStep}><span data-editable="home-churnhouse-nav-7">Waffles 07</span></button>
+          <button type="button" data-step="6" aria-current={current(6)} onClick={showStep}><span data-editable="home-churnhouse-nav-6">Caps 06</span></button>
+          <button type="button" data-step="7" aria-current={current(7)} onClick={showStep}><span data-editable="home-churnhouse-nav-7">Labels 07</span></button>
           <button type="button" data-step="8" aria-current={current(8)} onClick={showStep}><span data-editable="home-churnhouse-nav-8">Ready 08</span></button>
         </nav>
       </div>

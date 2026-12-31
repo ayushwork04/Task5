@@ -23,25 +23,26 @@ const fromCentre = (floaters) => floaters.map((el) => {
   }
 })
 
-/** Loads the waffle roll on demand; without WebGL the plain cone image is shown. */
-function createWaffle(stage) {
-  const canvas = stage.querySelector('.waffle-roll')
-  const disc = stage.querySelector('.waffle-disc')
-  const state = { roll: 0, spin: 0, y: 0.02, scale: 0.9 }
-  let roller = null
+/** Loads the label wrap on demand; without WebGL the finished bottle simply fades in. */
+function createLabel(stage) {
+  const canvas = stage.querySelector('.label-wrap')
+  const sheet = stage.querySelector('.label-sheet')
+  const bottle = stage.querySelector('.label-finished')
+  const state = { wrap: 0, place: 0, spin: 0 }
+  let wrapper = null
   let disposed = false
 
-  const render = () => roller?.render(state)
+  const render = () => wrapper?.render(state)
   const load = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     load.disconnect()
-    import('../../../../lib/waffleScene.js')
-      .then(({ createWaffleRoll }) => {
+    import('../../../../lib/labelScene.js')
+      .then(({ createLabelWrap }) => {
         if (disposed) return
-        roller = createWaffleRoll(canvas, disc)
+        wrapper = createLabelWrap(canvas, sheet, bottle)
         render()
       })
-      .catch(() => stage.classList.add('waffle-unavailable'))
+      .catch(() => stage.classList.add('label-unavailable'))
   })
   load.observe(stage)
 
@@ -54,13 +55,13 @@ function createWaffle(stage) {
       disposed = true
       load.disconnect()
       resize.disconnect()
-      roller?.dispose()
-      roller = null
+      wrapper?.dispose()
+      wrapper = null
     },
   }
 }
 
-export const prepareChurnhouse = createWaffle
+export const prepareChurnhouse = createLabel
 
 function clear(step) {
   gsap.set(step.querySelectorAll('.floater, .mask-line, .step-copy > *, [data-motion], .drop-shadow, .drop img, .droplet, .splash, .half'), { clearProps: 'transform,opacity,visibility' })
@@ -79,7 +80,7 @@ export function restChurn(stage, index) {
     if (!current) return
     used.add(step)
     ribbonSet(step.querySelector('.ribbon'), 0, 1)
-    if (step.dataset.motion === 'waffle') gsap.set(step.querySelectorAll('.waffle-disc, .waffle-roll'), { autoAlpha: 0 })
+    if (step.dataset.motion === 'label') gsap.set(step.querySelectorAll('.label-sheet, .label-wrap, .label-plain'), { autoAlpha: 0 })
     if (step.dataset.motion === 'powder') gsap.set(step.querySelector('.powder'), { '--spread': 1 })
   })
   stage.querySelector('.churn-ring').style.visibility = 'hidden'
@@ -126,30 +127,32 @@ const ENTER = {
   powder(tl, step, at) {
     tl.fromTo(step.querySelector('.powder'), { '--spread': 0 }, { '--spread': 1, duration: 1.4, ease: 'power2.out' }, at)
   },
-  waffle(tl, step, at, waffle) {
-    const disc = step.querySelector('.waffle-disc')
-    const canvas = step.querySelector('.waffle-roll')
-    const cone = step.querySelector('.waffle-cone')
-    Object.assign(waffle.state, { roll: 0, spin: 0, y: 0.02, scale: 0.9 })
-    gsap.set(canvas, { autoAlpha: 0 })
-    gsap.set(cone, { autoAlpha: 0 })
-    gsap.set(disc, { '--wedge': 360 })
-    tl.from(disc, { scale: 0.25, rotation: -50, duration: 0.7, ease: 'power2.out' }, at - 0.4)
-    tl.to(disc, { '--wedge': 104, duration: 0.45, ease: 'power2.inOut' }, at + 0.36)
-    tl.set(disc, { autoAlpha: 0 }, at + 0.82)
+  label(tl, step, at, label) {
+    const sheet = step.querySelector('.label-sheet')
+    const canvas = step.querySelector('.label-wrap')
+    const plain = step.querySelector('.label-plain')
+    const finished = step.querySelector('.label-finished')
+    Object.assign(label.state, { wrap: 0, place: 0, spin: 0 })
+    gsap.set([canvas, finished], { autoAlpha: 0 })
+    gsap.set(sheet, { '--trim': 0 })
+    tl.from(sheet, { scale: 0.25, rotation: -50, duration: 0.7, ease: 'power2.out' }, at - 0.4)
+    tl.to(sheet, { '--trim': 1, duration: 0.45, ease: 'power2.inOut' }, at + 0.36)
+    tl.set(sheet, { autoAlpha: 0 }, at + 0.82)
     tl.set(canvas, { autoAlpha: 1 }, at + 0.82)
-    tl.to(waffle.state, { spin: -0.75, duration: 0.3, ease: 'power2.out', onUpdate: waffle.render }, at + 0.82)
-    tl.to(waffle.state, { roll: 1, spin: 0, y: -0.33, scale: 0.98, duration: 0.8, ease: 'power2.inOut', onUpdate: waffle.render }, at + 1.08)
-    tl.to(cone, { autoAlpha: 1, duration: 0.18 }, at + 1.82)
-    tl.to(canvas, { autoAlpha: 0, duration: 0.15 }, at + 1.96)
-    tl.from(step.querySelector('.drop-shadow'), { autoAlpha: 0, scaleX: 0.3, duration: 0.6 }, at + 1.2)
+    tl.to(label.state, { spin: -0.3, duration: 0.3, ease: 'power2.out', onUpdate: label.render }, at + 0.82)
+    tl.fromTo(plain, { y: () => window.innerHeight * 0.95 }, { y: 0, duration: 0.6, ease: 'power2.out' }, at + 0.7)
+    tl.to(label.state, { wrap: 1, place: 1, spin: 0, duration: 0.8, ease: 'power2.inOut', onUpdate: label.render }, at + 1.08)
+    tl.to(finished, { autoAlpha: 1, duration: 0.18 }, at + 1.86)
+    tl.to(canvas, { autoAlpha: 0, duration: 0.12 }, at + 2.02)
+    tl.set(plain, { autoAlpha: 0 }, at + 2.04)
+    tl.from(step.querySelector('.drop-shadow'), { autoAlpha: 0, scaleX: 0.3, duration: 0.5 }, at + 0.9)
   },
   row(tl, step, at) {
     tl.from(step.querySelectorAll('.encore-cone'), { y: () => window.innerHeight * 0.75, rotation: 14, duration: 1.05, ease: 'back.out(1.25)', stagger: 0.07 }, at - 0.1)
   },
 }
 
-function enter(tl, step, at, waffle) {
+function enter(tl, step, at, label) {
   const floaters = [...step.querySelectorAll('.floater')]
   const centre = fromCentre(floaters)
   if (floaters.length) {
@@ -164,7 +167,7 @@ function enter(tl, step, at, waffle) {
       stagger: scatterDelay(0.02),
     }, at)
   }
-  ENTER[step.dataset.motion]?.(tl, step, at, waffle)
+  ENTER[step.dataset.motion]?.(tl, step, at, label)
   const copyAt = at + 0.5
   tl.from(step.querySelector('.kicker'), { autoAlpha: 0, duration: 0.4 }, copyAt)
   tl.from(step.querySelectorAll('.mask-line'), { yPercent: 112, duration: 0.8, ease: 'power2.out', stagger: 0.09 }, copyAt)
@@ -173,6 +176,8 @@ function enter(tl, step, at, waffle) {
 
 function leaveCopy(tl, step) {
   tl.to(step.querySelectorAll('.mask-line'), { yPercent: 112, duration: 0.4, ease: 'power3.in', stagger: 0.04 }, 0.08)
+  // The masks leave room for tall letters, so a sliver would stay in sight.
+  tl.set(step.querySelectorAll('.mask-line'), { autoAlpha: 0 }, 0.54)
   tl.to(step.querySelectorAll('.kicker, .step-text'), { autoAlpha: 0, duration: 0.3 }, 0)
 }
 
@@ -203,7 +208,7 @@ function iris(tl, stage, scene, at) {
 }
 
 /** The change from scene `index` to the next one. */
-export function churnTimeline(stage, index, waffle) {
+export function churnTimeline(stage, index, label) {
   const steps = scenesOf(stage)
   const incoming = steps[index + 1 - INTRO]
   const outgoing = steps[index - INTRO]
@@ -216,6 +221,6 @@ export function churnTimeline(stage, index, waffle) {
   if (outgoing) leaveCopy(tl, outgoing)
   incoming.classList.add('is-top')
   iris(tl, stage, incoming.querySelector('.step-scene'), 0.05)
-  enter(tl, incoming, 0.5, waffle)
+  enter(tl, incoming, 0.5, label)
   return tl
 }

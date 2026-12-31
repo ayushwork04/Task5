@@ -7,20 +7,21 @@ export default function CreamStep() {
   return (
     <article className="step theme-cream" data-motion="splash" data-page-id="home" data-section-id="home-churnhouse-cream">
       <div className="step-scene">
+        <img data-editable="home-churnhouse-cream-backdrop" className="scene-backdrop" src="/images/bg-sparkling-water.webp" alt="" loading="lazy" width="1600" height="1000" />
         <div className="splash" data-motion="splash">
-          <img data-editable="home-churnhouse-cream-image" src="/images/cream-splash.webp" alt="Cream splashing up into a crown" loading="lazy" width="884" height="823" />
+          <img data-editable="home-churnhouse-cream-image" src="/images/water-splash.webp" alt="Sparkling water splashing up into a crown" loading="lazy" width="716" height="666" />
         </div>
         {DROPLETS.map(([x, y, size]) => (
           <span key={`${x}-${y}`} className="droplet" data-motion="droplet" aria-hidden="true" style={{ left: `${x}%`, top: `${y}%`, width: `${size}vw` }} />
         ))}
       </div>
       <div className="step-copy">
-        <p data-editable="home-churnhouse-cream-kicker" className="kicker">Step 02 / 08 · The churnhouse</p>
+        <p data-editable="home-churnhouse-cream-kicker" className="kicker">Step 02 / 08 · The taproom</p>
         <h3 className="step-title display">
-          <MaskLine><span data-editable="home-churnhouse-cream-title-1">Cream,</span></MaskLine>
-          <MaskLine><span data-editable="home-churnhouse-cream-title-2">churned cold.</span></MaskLine>
+          <MaskLine><span data-editable="home-churnhouse-cream-title-1">Water,</span></MaskLine>
+          <MaskLine><span data-editable="home-churnhouse-cream-title-2">charged cold.</span></MaskLine>
         </h3>
-        <p data-editable="home-churnhouse-cream-text" className="step-text">Whole milk and fresh cream from one herd, churned at four degrees until it turns to silk.</p>
+        <p data-editable="home-churnhouse-cream-text" className="step-text">Spring water from one source, chilled to four degrees and charged until the bubbles turn to silk.</p>
       </div>
     </article>
   )

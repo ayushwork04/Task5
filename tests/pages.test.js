@@ -31,11 +31,12 @@ async function openPage(path) {
 }
 
 describe('entire application pages', () => {
-  test('HomePage renders all sections, smooth wheel scroll, cone builder, and footer', async () => {
+  test('HomePage renders all sections, smooth wheel scroll, soda builder, and footer', async () => {
     const { page, errors } = await openPage('/')
 
     // Header
     assert.equal(await page.textContent('[data-editable="shared-header-name"]'), 'Softspin')
+    assert.equal(await page.textContent('[data-editable="shared-header-name"]'), 'Sparkcraft')
     assert.equal(await page.locator('.site-nav a').count(), 4)
 
     // Hero & smooth wheel scroll
@@ -52,7 +53,7 @@ describe('entire application pages', () => {
     assert.ok(await page.locator('#build').count() === 1)
     assert.ok(await page.locator('#collection').count() === 1)
 
-    // Cone builder interaction
+    // Soda builder interaction
     await page.locator('#build').scrollIntoViewIfNeeded()
     await page.locator('#build .mix-card').first().click()
     const scoopCountText = await page.textContent('#build .mix-group-head p span:first-child')
@@ -64,15 +65,15 @@ describe('entire application pages', () => {
     assert.equal(await page.textContent('[data-editable="shared-footer-word-end"]'), 'Front')
     assert.equal(
       await page.textContent('[data-editable="shared-footer-legal"]'),
-      '© 2026 Coldfront Creamery. A concept site; brand and products are fictional.',
+      '© 2026 Coldfront Soda. A concept site; brand and products are fictional.',
     )
 
     const footerLinks = await page.locator('footer.site-footer ul a').allTextContents()
     assert.deepEqual(footerLinks, [
       'Forecasts',
-      'Build a cone',
+      'Build a soda',
       'Stockists',
-      'Churnhouse',
+      'Taproom',
       'Collection',
       'Contact',
       'IG',
@@ -90,7 +91,7 @@ describe('entire application pages', () => {
 
     assert.equal(await page.textContent('[data-editable="stockists-kicker"]'), 'Stockists')
     assert.equal(await page.locator('.stockist').count(), 3)
-    assert.equal(await page.textContent('[data-editable="stockists-1-name"]'), 'The Churnhouse')
+    assert.equal(await page.textContent('[data-editable="stockists-1-name"]'), 'The Taproom')
     assert.equal(await page.textContent('[data-editable="stockists-2-name"]'), 'Harbour Kiosk')
     assert.equal(await page.textContent('[data-editable="stockists-3-name"]'), 'Market Hall')
     const contactLink = page.locator('main a[href="/contact"]')

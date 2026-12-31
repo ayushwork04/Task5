@@ -4,54 +4,54 @@
  * Theme. Every reusable colour on the site is defined here.
  * ------------------------------------------------------------------ */
 @theme {
-  --color-background: #f3ebdf;
-  --color-surface: #fffaf2;
+  --color-background: #eef4f2;
+  --color-surface: #ffffff;
   --color-surface-strong: #ffffff;
-  --color-text: #1a1446;
-  --color-muted: #625d7c;
-  --color-accent: #4640de;
+  --color-text: #0f1f24;
+  --color-muted: #4b636b;
+  --color-accent: #0d7c66;
   --color-on-accent: #ffffff;
-  --color-action: #1a1446;
-  --color-on-action: #fff6ea;
-  --color-pop: #9d1b58;
-  --color-pop-hover: #7d1245;
+  --color-action: #0f1f24;
+  --color-on-action: #eef4f2;
+  --color-pop: #e84a27;
+  --color-pop-hover: #c93818;
   --color-on-pop: #ffffff;
-  --color-error: #a11c2e;
-  --color-success: #1f6b45;
-  --color-gallery: #f0d4e0;
-  --color-lineup: #f6e6ed;
-  --color-footer: #e7c0d2;
+  --color-error: #c82333;
+  --color-success: #047857;
+  --color-gallery: #d8ece8;
+  --color-lineup: #e3f1ee;
+  --color-footer: #cbe8df;
   --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
   --font-body: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
 :root {
-  --color-background: #f3ebdf;
-  --color-surface: #fffaf2;
+  --color-background: #eef4f2;
+  --color-surface: #ffffff;
   --color-surface-strong: #ffffff;
-  --color-text: #1a1446;
-  --color-muted: #625d7c;
-  --color-accent: #4640de;
+  --color-text: #0f1f24;
+  --color-muted: #4b636b;
+  --color-accent: #0d7c66;
   --color-on-accent: #ffffff;
-  --color-action: #1a1446;
-  --color-on-action: #fff6ea;
-  --color-pop: #9d1b58;
-  --color-pop-hover: #7d1245;
+  --color-action: #0f1f24;
+  --color-on-action: #eef4f2;
+  --color-pop: #e84a27;
+  --color-pop-hover: #c93818;
   --color-on-pop: #ffffff;
-  --color-border: rgb(26 20 70 / 16%);
-  --color-focus: #4640de;
-  --color-success: #1f6b45;
-  --color-error: #a11c2e;
-  --color-shade: rgb(26 20 70 / 10%);
-  --shadow-object: rgb(30 12 30 / 26%);
-  --shadow-card: 0 1rem 3rem rgb(26 20 70 / 9%);
+  --color-border: rgb(15 31 36 / 16%);
+  --color-focus: #0d7c66;
+  --color-success: #047857;
+  --color-error: #c82333;
+  --color-shade: rgb(15 31 36 / 10%);
+  --shadow-object: rgb(10 24 28 / 26%);
+  --shadow-card: 0 1rem 3rem rgb(15 31 36 / 9%);
 
-  --color-gallery: #f0d4e0;
-  --color-lineup: #f6e6ed;
-  --color-stage-top: #f7d6e2;
-  --color-stage-bottom: #e4aec5;
-  --color-footer: #e7c0d2;
+  --color-gallery: #d8ece8;
+  --color-lineup: #e3f1ee;
+  --color-stage-top: #d4f0e8;
+  --color-stage-bottom: #8cc9b9;
+  --color-footer: #cbe8df;
 
   /* Header ink, one per backdrop the fixed header passes over. */
   --ink-default: var(--color-text);
@@ -68,59 +68,60 @@
   --header-ink-end: var(--header-ink);
 
   /* Track palettes: backdrop top and bottom, ink, giant word, effect, rim. */
-  --heatwave-top: #f1b8cc;
-  --heatwave-bottom: #cd5f86;
-  --heatwave-ink: #3b0819;
-  --heatwave-word: #f9dfe9;
-  --heatwave-effect: #ffe9f1;
-  --golden-top: #87553a;
-  --golden-bottom: #2c130f;
-  --golden-ink: #fdebd3;
-  --golden-word: #a96f40;
-  --golden-effect: #ffd9a1;
-  --monsoon-top: #bad79a;
-  --monsoon-bottom: #86ad66;
-  --monsoon-ink: #1b3010;
-  --monsoon-word: #e0edd4;
-  --monsoon-effect: #f5fff0;
-  --sunbreak-top: #faea92;
-  --sunbreak-bottom: #e3a344;
-  --sunbreak-ink: #38210a;
-  --sunbreak-word: #fdefd0;
-  --sunbreak-effect: #fffbe3;
-  --thunder-top: #5236ab;
-  --thunder-bottom: #1d104f;
-  --thunder-ink: #f2ebff;
-  --thunder-word: #6f54c8;
-  --thunder-effect: #e4dbff;
-  --whiteout-top: #f3f5fb;
-  --whiteout-bottom: #d3dbe7;
-  --whiteout-ink: #1e2331;
+  --heatwave-top: #ff9a76;
+  --heatwave-bottom: #c82333;
+  --heatwave-ink: #2b060a;
+  --heatwave-word: #ffd5c4;
+  --heatwave-effect: #ffeae0;
+  --golden-top: #4a3728;
+  --golden-bottom: #140d08;
+  --golden-ink: #f9eadc;
+  --golden-word: #785a44;
+  --golden-effect: #ffd8b0;
+  --monsoon-top: #6ee7b7;
+  --monsoon-bottom: #047857;
+  --monsoon-ink: #042419;
+  --monsoon-word: #d1fae5;
+  --monsoon-effect: #ecfdf5;
+  --sunbreak-top: #fde047;
+  --sunbreak-bottom: #d97706;
+  --sunbreak-ink: #2c1602;
+  --sunbreak-word: #fef9c3;
+  --sunbreak-effect: #fffbeb;
+  --thunder-top: #e879f9;
+  --thunder-bottom: #701a75;
+  --thunder-ink: #fdf4ff;
+  --thunder-word: #f5d0fe;
+  --thunder-effect: #fae8ff;
+  --whiteout-top: #e0f2fe;
+  --whiteout-bottom: #7dd3fc;
+  --whiteout-ink: #0c2438;
   --whiteout-word: #ffffff;
-  --whiteout-effect: #ffffff;
+  --whiteout-effect: #f0f9ff;
 
-  /* Extra backdrops used by the churnhouse steps. */
-  --cream-top: #eef2fa;
-  --cream-bottom: #dbe3ef;
-  --powder-top: #bbd89c;
-  --powder-bottom: #9cc079;
-  --powder-grain: #7faa3f;
-  --peel-top: #f8dc86;
-  --peel-bottom: #eec04a;
-  --scoops-top: #dcd6f7;
-  --scoops-bottom: #c4b7ee;
-  --waffle-top: #eed5a0;
-  --waffle-bottom: #ddba6e;
-  --encore-top: #f5e2eb;
-  --encore-bottom: #ecccdb;
+  /* Extra backdrops used by the craft steps. */
+  --cream-top: #5fd6dc;
+  --cream-bottom: #054a68;
+  --cream-ink: #f0feff;
+  --powder-top: #86efac;
+  --powder-bottom: #22c55e;
+  --powder-grain: #15803d;
+  --peel-top: #fde047;
+  --peel-bottom: #f59e0b;
+  --scoops-top: #e9d5ff;
+  --scoops-bottom: #c084fc;
+  --label-top: #fed7aa;
+  --label-bottom: #fb923c;
+  --encore-top: #5fd4e6;
+  --encore-bottom: #d6f7fb;
 
-  /* Drizzles and footer drips. */
-  --drizzle-cherry: #7a0f2e;
-  --drizzle-caramel: #c98a3f;
-  --ribbon-chrome: #c3c6cf;
-  --drizzle-cream: #f8efe0;
-  --drizzle-passionfruit: #eda63a;
-  --drizzle-ube: #46187a;
+  /* Syrups and footer drips. */
+  --drizzle-cherry: #c82333;
+  --drizzle-caramel: #92400e;
+  --ribbon-chrome: #cbd5e1;
+  --drizzle-cream: #e0f2fe;
+  --drizzle-passionfruit: #f59e0b;
+  --drizzle-ube: #9333ea;
 
   /* Type, spacing, shape and motion. Independent of the palette. */
   --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
@@ -611,6 +612,8 @@
 }
 
 .footer-word {
+  position: relative;
+  z-index: 3;
   font-size: clamp(6rem, 19.9vw, 22.5rem);
 }
 
@@ -621,7 +624,7 @@
 
 .footer-scoop {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: calc(var(--y) * 1%);
   left: calc(var(--x) * 1%);
   width: calc(var(--size) * 1vw);
@@ -666,14 +669,14 @@
     display: none;
   }
 
-  .footer-scoop:nth-of-type(5) {
+  .footer-scoop:nth-of-type(6) {
     top: 18%;
     left: 49%;
   }
 
-  .footer-scoop:nth-of-type(4) {
-    top: 30%;
-    left: 53%;
+  .footer-scoop:nth-of-type(5) {
+    top: 26%;
+    left: 57%;
   }
 
   .floater[data-crowded]>.floater-bob {
@@ -754,7 +757,7 @@
 .theme-cream {
   --scene-top: var(--cream-top);
   --scene-bottom: var(--cream-bottom);
-  --scene-ink: var(--color-text);
+  --scene-ink: var(--cream-ink);
 }
 
 .theme-powder {
@@ -776,9 +779,9 @@
   --scene-ink: var(--color-text);
 }
 
-.theme-waffle {
-  --scene-top: var(--waffle-top);
-  --scene-bottom: var(--waffle-bottom);
+.theme-label {
+  --scene-top: var(--label-top);
+  --scene-bottom: var(--label-bottom);
   --scene-ink: var(--sunbreak-ink);
 }
 
@@ -786,6 +789,24 @@
   --scene-top: var(--encore-top);
   --scene-bottom: var(--encore-bottom);
   --scene-ink: var(--color-text);
+}
+
+/* The painted backdrop of a scene. The scene's own gradient shows until it has loaded. */
+.scene-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel,
+.mix-preview,
+.lineup-stage,
+.footer-body {
+  isolation: isolate;
 }
 
 /* ---- Hero ---- */
@@ -1357,7 +1378,7 @@
   position: absolute;
   aspect-ratio: 0.9;
   border-radius: 50% 50% 48% 52% / 58% 56% 44% 42%;
-  background: radial-gradient(circle at 35% 30%, var(--color-surface-strong) 30%, color-mix(in srgb, var(--drizzle-cream), var(--color-text) 12%));
+  background: radial-gradient(circle at 35% 30%, var(--color-surface-strong) 14%, color-mix(in srgb, var(--drizzle-cream), transparent 35%) 45%, color-mix(in srgb, var(--cream-top), transparent 20%));
 }
 
 .churn-loop {
@@ -1426,51 +1447,50 @@
   filter: blur(8px);
 }
 
-.waffle-disc,
-.waffle-roll,
-.waffle-cone {
+.label-sheet,
+.label-wrap,
+.label-bottle {
   position: absolute;
   top: 49%;
   left: 50%;
   translate: -50% -50%;
 }
 
-@property --wedge {
+@property --trim {
   syntax: '<number>';
   inherits: false;
-  initial-value: 360;
+  initial-value: 0;
 }
 
-.waffle-disc {
+/* --trim cuts the sheet down to its middle label. */
+.label-sheet {
   width: 92vh;
   width: 92svh;
   max-width: none;
-  mask-image: conic-gradient(from calc(var(--wedge) * -0.5deg),
-      black calc(var(--wedge) * 1deg),
-      transparent calc(var(--wedge) * 1deg + 0.2deg));
+  clip-path: inset(calc(var(--trim) * 33.333%) 0);
 }
 
-.waffle-roll {
+.label-wrap {
   top: 0;
   width: 100%;
   height: 100%;
   translate: -50% 0;
 }
 
-.waffle-cone {
-  top: 21.5%;
+.label-bottle {
+  top: 9%;
   width: auto;
   max-width: none;
-  height: 46%;
+  height: 59%;
   translate: -50% 0;
 }
 
-.waffle-shadow {
-  top: 68%;
+.label-shadow {
+  top: 66.6%;
   bottom: auto;
-  left: 45%;
-  width: 10%;
-  height: 2.4%;
+  left: calc(50% - 9svh);
+  width: 18svh;
+  height: 2.6%;
 }
 
 .encore-row {
@@ -1678,13 +1698,13 @@
 
 .mix-scoop {
   z-index: calc(2 + var(--slot));
-  bottom: calc(var(--unit) * (1.55 + var(--slot) * 0.72));
-  width: calc(var(--unit) * (1.2 - var(--slot) * 0.06));
+  bottom: calc(var(--unit) * (1.5 + var(--slot) * 0.66));
+  width: calc(var(--unit) * 1.04);
 }
 
 .mix-topping {
   z-index: 8;
-  bottom: calc(var(--unit) * (1.62 + var(--slot) * 0.745));
+  bottom: calc(var(--unit) * (1.56 + var(--slot) * 0.68));
   width: calc(var(--unit) * 0.86);
 }
 
@@ -2116,7 +2136,7 @@
     gap: 9vw 6vw;
   }
 
-  .waffle-disc {
+  .label-sheet {
     width: 92vw;
   }
 

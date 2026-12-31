@@ -79,13 +79,14 @@ export default function Footer() {
       </div>
 
       <div className="footer-body relative px-[var(--gutter)] pt-[clamp(3rem,7vw,8rem)] pb-7">
-        <img data-editable="shared-footer-scoop-1" className="footer-scoop" style={{ '--x': 1, '--y': -1, '--size': 9 }} src="/images/scoop-heatwave.webp" alt="" loading="lazy" width="432" height="379" />
-        <img data-editable="shared-footer-scoop-2" className="footer-scoop" style={{ '--x': 34, '--y': 0, '--size': 6.4 }} src="/images/scoop-golden-hour.webp" alt="" loading="lazy" width="448" height="376" />
-        <img data-editable="shared-footer-scoop-3" className="footer-scoop" style={{ '--x': 58, '--y': -3, '--size': 8 }} src="/images/scoop-monsoon.webp" alt="" loading="lazy" width="436" height="374" />
-        <img data-editable="shared-footer-scoop-4" className="footer-scoop" style={{ '--x': 44, '--y': 34, '--size': 5.4 }} src="/images/scoop-sunbreak.webp" alt="" loading="lazy" width="468" height="376" />
-        <img data-editable="shared-footer-scoop-5" className="footer-scoop" style={{ '--x': 8, '--y': 38, '--size': 9.6 }} src="/images/scoop-thunderstorm.webp" alt="" loading="lazy" width="434" height="368" />
-        <img data-editable="shared-footer-scoop-6" className="footer-scoop" style={{ '--x': 67, '--y': 20, '--size': 6.6 }} src="/images/scoop-whiteout.webp" alt="" loading="lazy" width="442" height="382" />
-        <img data-editable="shared-footer-cone" className="footer-cone" src="/images/cone-heatwave.webp" alt="Raspberry and dark chocolate cone" loading="lazy" width="501" height="1224" />
+        <img data-editable="shared-footer-backdrop" className="scene-backdrop" src="/images/bg-mint-hills.webp" alt="" loading="lazy" width="1760" height="1100" />
+        <img data-editable="shared-footer-scoop-1" className="footer-scoop" style={{ '--x': 1, '--y': -1, '--size': 9 }} src="/images/cap-heatwave.webp" alt="" loading="lazy" width="434" height="339" />
+        <img data-editable="shared-footer-scoop-2" className="footer-scoop" style={{ '--x': 34, '--y': 0, '--size': 6.4 }} src="/images/cap-golden-hour.webp" alt="" loading="lazy" width="434" height="339" />
+        <img data-editable="shared-footer-scoop-3" className="footer-scoop" style={{ '--x': 58, '--y': -3, '--size': 8 }} src="/images/cap-monsoon.webp" alt="" loading="lazy" width="434" height="339" />
+        <img data-editable="shared-footer-scoop-4" className="footer-scoop" style={{ '--x': 44, '--y': 34, '--size': 5.4 }} src="/images/cap-sunbreak.webp" alt="" loading="lazy" width="434" height="339" />
+        <img data-editable="shared-footer-scoop-5" className="footer-scoop" style={{ '--x': 8, '--y': 38, '--size': 9.6 }} src="/images/cap-thunderstorm.webp" alt="" loading="lazy" width="434" height="339" />
+        <img data-editable="shared-footer-scoop-6" className="footer-scoop" style={{ '--x': 67, '--y': 20, '--size': 6.6 }} src="/images/cap-whiteout.webp" alt="" loading="lazy" width="434" height="339" />
+        <img data-editable="shared-footer-cone" className="footer-cone" src="/images/bottle-heatwave.webp" alt="Blood orange craft soda bottle" loading="lazy" width="501" height="1224" />
 
         <p data-editable="shared-footer-kicker" className="kicker footer-kicker relative text-pop">Sit still, stay cold</p>
         {/* The brand name split over two lines; keep in step with shared-header-name. */}
@@ -118,11 +119,11 @@ export default function Footer() {
           </form>
           <ul className="grid gap-[0.35rem] text-[clamp(1rem,1.28vw,1.4rem)]">
             <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#forecasts"><span data-editable="shared-footer-link-forecasts">Forecasts</span></Link></li>
-            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#build"><span data-editable="shared-footer-link-build">Build a cone</span></Link></li>
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#build"><span data-editable="shared-footer-link-build">Build a soda</span></Link></li>
             <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/stockists"><span data-editable="shared-footer-link-stockists">Stockists</span></Link></li>
           </ul>
           <ul className="grid gap-[0.35rem] text-[clamp(1rem,1.28vw,1.4rem)]">
-            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#churnhouse"><span data-editable="shared-footer-link-churnhouse">Churnhouse</span></Link></li>
+            <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#churnhouse"><span data-editable="shared-footer-link-churnhouse">Taproom</span></Link></li>
             <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/#collection"><span data-editable="shared-footer-link-collection">Collection</span></Link></li>
             <li><Link className="inline-block py-[0.2rem] hover:underline underline-offset-[0.3em]" to="/contact"><span data-editable="shared-footer-link-contact">Contact</span></Link></li>
           </ul>
@@ -138,7 +139,7 @@ export default function Footer() {
         <div className="kicker relative z-[3] flex flex-wrap gap-y-3 gap-x-8 items-center justify-between mt-[clamp(4rem,8vw,9rem)] pt-5 border-t border-[var(--color-border)]">
           <div className="flex gap-3 items-center">
             <img data-editable="shared-footer-logo" className="w-auto h-[1.6rem]" src="/images/logo.svg" alt="" loading="lazy" width="64" height="64" />
-            <p data-editable="shared-footer-legal">© 2026 Coldfront Creamery. A concept site; brand and products are fictional.</p>
+            <p data-editable="shared-footer-legal">© 2026 Coldfront Soda. A concept site; brand and products are fictional.</p>
           </div>
           <p data-editable="shared-footer-hours">Today −12°C · Open 12:00 until late</p>
         </div>

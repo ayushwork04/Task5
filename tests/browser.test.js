@@ -97,8 +97,8 @@ describe('behaviour', { concurrency: 4 }, () => {
     const fields = { 'home-hero-golden-hour-title-1': 'A replacement heading', 'home-churnhouse-cream-title-1': 'Swapped', 'home-mix-title-1': 'New words' }
     await page.evaluate((map) => {
       for (const [key, text] of Object.entries(map)) document.querySelector(`[data-editable="${key}"]`).textContent = text
-      document.querySelector('[data-editable="home-hero-golden-hour-cone"]').src = '/images/cone-monsoon.webp'
-      document.querySelector('[data-editable="home-churnhouse-waffles-disc"]').src = '/images/scoop-monsoon.webp'
+      document.querySelector('[data-editable="home-hero-golden-hour-cone"]').src = '/images/bottle-monsoon.webp'
+      document.querySelector('[data-editable="home-churnhouse-labels-sheet"]').src = '/images/cap-monsoon.webp'
     }, fields)
     await toScene(page, '#forecasts', 1.15, 2000)
     const state = await page.evaluate(() => {
@@ -122,7 +122,7 @@ describe('behaviour', { concurrency: 4 }, () => {
   test('content replaced in the source survives a fresh load, navigation and return', async () => {
     const swap = (page) => page.route('**/assets/HomePage-*.js', async (route) => {
       const response = await route.fetch()
-      const body = (await response.text()).replace(/(["'`])Melt on\1/, '$1A noticeably longer opening$1').replaceAll('/images/cone-heatwave.webp', '/images/waffle-disc.webp')
+      const body = (await response.text()).replace(/(["'`])Melt on\1/, '$1A noticeably longer opening$1').replaceAll('/images/bottle-heatwave.webp', '/images/label-sheet.webp')
       await route.fulfill({ response, body })
     })
     const { page, problems } = await open('/', 'desktop', {}, swap)
@@ -132,7 +132,7 @@ describe('behaviour', { concurrency: 4 }, () => {
       assert.equal(await first.textContent(), 'A noticeably longer opening')
       assert.ok(await first.evaluate((node) => { const box = node.getBoundingClientRect(); return box.width > 50 && box.left >= 0 && getComputedStyle(node).visibility === 'visible' }))
       const image = await page.locator('[data-editable="home-hero-heatwave-cone"]').evaluate((img) => [img.src, img.naturalWidth, getComputedStyle(img).objectFit])
-      assert.match(image[0], /waffle-disc/)
+      assert.match(image[0], /label-sheet/)
       assert.ok(image[1] > 0)
       assert.equal(image[2], 'contain')
     }
@@ -169,7 +169,7 @@ describe('behaviour', { concurrency: 4 }, () => {
   test('home animations move only with the scroll position, and reverse with it', async () => {
     const { page, problems } = await open('/')
     // Position, opacity and clipping of everything the scroll timelines move.
-    const pose = () => page.evaluate(() => [...document.querySelectorAll('.slide-word, .slide-cone, .slide .floater, .hero .mask-line, .hero .slide-scene, .churn .mask-line, .churn .floater, .churn .step-scene, .drop img, .waffle-disc, .waffle-cone, .encore-cone, .lineup-cone, .lineup-label, .gallery-track, .mix-group')].map((node) => {
+    const pose = () => page.evaluate(() => [...document.querySelectorAll('.slide-word, .slide-cone, .slide .floater, .hero .mask-line, .hero .slide-scene, .churn .mask-line, .churn .floater, .churn .step-scene, .drop img, .label-sheet, .label-bottle, .encore-cone, .lineup-cone, .lineup-label, .gallery-track, .mix-group')].map((node) => {
       if (!node.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return 'hidden'
       const style = getComputedStyle(node)
       const [a, b, c, d, e, f] = Object.values(new DOMMatrix(style.transform).toJSON())
